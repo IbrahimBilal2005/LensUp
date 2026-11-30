@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const bundledAssets = globalThis.LENSUP_ASSETS || {};
-const asset = name => bundledAssets[name] || new URL('assets/' + name, document.baseURI).href;
+const asset = name => /\.jpe?g$/i.test(name) ? new URL('assets/' + name, document.baseURI).href : bundledAssets[name] || new URL('assets/' + name, document.baseURI).href;
 const photo = asset('landscape.jpg');
 const icons = {home:'⌂',practice:'◎',modules:'▤',community:'◌',progress:'▥',save:'◇',camera:'⊙',check:'✓'};
 const onboardingRoutes=['signup','tour-practice','tour-learn','tour-feedback'];
