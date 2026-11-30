@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const bundledAssets = globalThis.LENSUP_ASSETS || {};
-const asset = name => /\.jpe?g$/i.test(name) ? new URL('assets/' + name, document.baseURI).href : bundledAssets[name] || new URL('assets/' + name, document.baseURI).href;
+const asset = name => /\.jpe?g$/i.test(name) ? new URL('assets/' + name + '?v=776efa9', document.baseURI).href : bundledAssets[name] || new URL('assets/' + name, document.baseURI).href;
 const photo = asset('landscape.jpg');
 const icons = {home:'⌂',practice:'◎',modules:'▤',community:'◌',progress:'▥',save:'◇',camera:'⊙',check:'✓'};
 const onboardingRoutes=['signup','tour-practice','tour-learn','tour-feedback'];
@@ -38,6 +38,20 @@ const evidence = {
 };
 let store;
 try {store=JSON.parse(localStorage.getItem('lensup-v1')||'{}')} catch {store={}}
+// Old sessions saved bundled sample data URLs. Point those references at the editable JPEGs.
+const sampleImages=new Map(Object.entries(bundledAssets).filter(([name])=>/\.jpe?g$/i.test(name)).map(([name,data])=>[data,asset(name)]));
+function currentSampleImage(value){
+ if(typeof value==='string'){
+  if(sampleImages.has(value))return sampleImages.get(value);
+  const match=/\/assets\/([^/?]+\.jpe?g)(?:\?[^#]*)?$/i.exec(value);
+  if(match&&bundledAssets[match[1]])return asset(match[1]);
+  return value;
+ }
+ if(Array.isArray(value))return value.map(currentSampleImage);
+ if(value&&typeof value==='object')for(const key of Object.keys(value))value[key]=currentSampleImage(value[key]);
+ return value;
+}
+store=currentSampleImage(store);
 const initialState = () => ({version:globalThis.LENSUP_DEFAULT_VERSION||'improved',view:'prototype',route:'welcome',accountName:'',accountEmail:'',accountComplete:false,onboardingComplete:false,goal:'Better lighting',intent:'',idea:0,parent:'A',attempts:[],saved:false,conditions:'Similar conditions',reflection:'',source:null,modal:null,selectedNode:null,postPhoto:1,moduleSkill:'Lighting',challenge:1,communityAttempt:0,module:false,posted:false,question:'How can I keep the sky detail without losing the bright atmosphere?',audience:'Photography learners'});
 const state={...initialState(),...store};
 state.modal=null;state.authBusy=false;delete state.accountPassword;
