@@ -246,3 +246,10 @@
 .capture-view .camera-adjustment{left:16px!important;top:64px!important;height:calc(100% - 250px)!important;width:26px}
 .phone.basic-camera .live-camera{top:14px;left:14px;height:34px;display:flex;align-items:center}
 .phone.basic-camera .camera-preview-close{top:14px;right:14px;height:34px}
+.capture-view .camera-image-frame{position:absolute;top:50%;left:0;width:100%;aspect-ratio:3/2;max-height:calc(100% - 210px);transform:translateY(-50%);overflow:hidden;background:#111923}
+.capture-view .camera-image-frame .photo{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.capture-view .camera-image-frame .photo img{width:100%;height:100%;object-fit:cover;transform-origin:center;aspect-ratio:auto}
+.capture-view .camera-image-frame .camera-grid{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+.capture-view .camera-image-frame .camera-adjustment{left:16px!important;top:8px!important;height:calc(100% - 16px)!important;width:26px}
+.camera-zoom-slider{position:absolute;right:15px;bottom:110px;z-index:6;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #ffffff80;border-radius:20px;background:#17243ad9;color:#fff;font-size:11px}
+.camera-zoom-slider input{width:82px;accent-color:#fff}
