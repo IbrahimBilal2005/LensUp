@@ -335,3 +335,10 @@
 .phone[data-screen$='/assessment'] .push{padding-top:0;gap:9px}
 
 .screen-heading>.eyebrow:empty{display:none}
+
+/* Keep the completed timeline link light and unobtrusive. */
+.practice-stages>b.complete{height:1px;background:#9aaccd}
+/* Give module metadata a clear reading order instead of squeezing the reason into a column. */
+.module-overview .module-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 9px}
+.module-overview .module-meta>span:first-child{font-size:11px}
+.module-overview .module-meta .module-reason{flex:0 0 100%;margin:0;font-size:11px;line-height:1.4;color:var(--muted)}
