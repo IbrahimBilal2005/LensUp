@@ -185,3 +185,41 @@
   .phone-fit>.phone{position:relative;top:auto;left:auto;transform:none;width:100%!important;height:100%!important;min-height:0!important;border-radius:0;box-shadow:none}
 }
 @media(max-width:430px){.demo-workspace{height:calc(100dvh - 52px)}}
+
+/* Compact experiment flow and practice follow-through. */
+.improved .practice-stages{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;margin:0 0 4px;color:#65748f;font-size:10px;font-weight:650;white-space:nowrap}
+.improved .practice-stages .practice-stage{display:flex;align-items:center;gap:5px;min-width:0}
+.improved .practice-stage i{display:grid;place-items:center;width:18px;height:18px;border:1px solid #cbd7e9;border-radius:50%;font-style:normal;font-size:9px;background:#fff;color:#65748f}
+.improved .practice-stage.active{color:var(--blue);font-weight:750}
+.improved .practice-stage.active i,.improved .practice-stage.complete i{background:var(--blue);border-color:var(--blue);color:#fff}
+.improved .practice-stages>b{color:#a8b5ca;font-weight:500}
+.improved .compare-next-actions{display:grid;gap:8px;margin:14px 0 2px}
+.improved .compare-next-actions .button.primary{background:var(--blue);color:#fff}
+.improved .module-description{margin:5px 0 0 42px;color:var(--muted);font-size:12px;line-height:1.45}
+.improved .module-reason{margin:5px 0 0 42px;color:var(--blue);font-size:11px;line-height:1.4}
+.improved .module-completion-detail{display:grid;gap:12px}
+.improved .completion-summary{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}
+.improved .completion-summary>span{color:var(--blue);font-size:19px}
+.improved .completion-summary h2{margin:5px 0;font-size:18px}
+.improved .completion-summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.improved .module-result-comparison{display:grid;gap:8px}
+.improved .module-result-comparison>.comparison{gap:10px}
+.improved .module-result-comparison .comparison>div{min-width:0}
+.improved .module-result-comparison .comparison .photo{margin:0}
+.improved .module-result-comparison small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.improved .practice-plan-card{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}
+.improved .practice-hint{display:flex;align-items:flex-start;gap:8px;color:var(--ink)}
+.improved .practice-hint>span{color:var(--blue)}
+.improved .practice-hint p{margin:0;font-size:13px;line-height:1.5}
+.improved .practice-target-entry{display:grid;gap:9px}
+.improved .inspiration-card{padding:14px}
+.improved .inspiration-card h3{margin:0}
+.improved .inspiration-list{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.improved .inspiration-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.improved .inspiration-list li>div{display:grid;gap:3px;min-width:0}
+.improved .inspiration-list li small{color:var(--muted);font-size:10px}
+.improved .inspiration-list li span{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.improved .inspiration-remove{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:#eef2f9;color:var(--blue);font-size:19px;line-height:1;cursor:pointer}
+.improved .suggestion-source-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.improved .suggestion-source-row .icon-button{width:28px;height:28px;min-height:28px;padding:0;border:0;background:transparent;color:var(--blue);box-shadow:none;font-size:19px}
+.improved .suggestion-source-row .icon-button:hover{background:transparent;box-shadow:none}
