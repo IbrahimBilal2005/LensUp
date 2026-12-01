@@ -353,3 +353,11 @@
 .module-overview .module-meta .module-reason{color:#568365;font-weight:600}
 .module-overview .progress-track>span{background:#78a486!important}
 .module-overview .progress-track.is-complete>span{background:#648f72!important}
+
+/* Remove the nested top inset so the experiment timeline and content sit higher. */
+.phone[data-screen$='/source'] .screen-content,.phone[data-screen$='/goal'] .screen-content,.phone[data-screen$='/ideas'] .screen-content,.phone[data-screen$='/compare'] .screen-content{padding-top:12px}
+.phone[data-screen$='/source'] .screen-body,.phone[data-screen$='/goal'] .screen-body,.phone[data-screen$='/ideas'] .screen-body,.phone[data-screen$='/compare'] .screen-body{padding-top:0}
+/* Match the Skills detail progress fill to the green module cards. */
+.phone[data-screen$='/module-detail'] .module-completion .progress-track>span{background:#78a486!important}
+.challenge-row.complete{border-color:#c5dfce;background:#f2f8f3}
+.challenge-row.complete .challenge-number{background:#d8ebdf;color:#4b805a}
