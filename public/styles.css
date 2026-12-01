@@ -363,3 +363,13 @@
 .challenge-row.complete .challenge-number{background:#d8ebdf;color:#4b805a}
 
 .phone[data-screen$='/assessment'] .push{margin-top:0}
+
+/* Group the comparison insight and the learner's reflection into clear scan areas. */
+.compare-insight{display:grid;gap:10px;min-width:0}
+.compare-insight .intention{margin:0;padding:10px 12px;border-left:2px solid var(--amber);border-radius:0 9px 9px 0;background:#fffaf0;color:#596980}
+.compare-insight .intention strong{display:block;margin:0 0 3px;color:#68758b;font-size:10px;font-weight:700;letter-spacing:.2px}
+.compare-insight .intention span{display:block;font-size:12px;line-height:1.5}
+.compare-insight .feedback-card{margin:0}
+.compare-reflection{display:grid;gap:13px;padding-top:14px;border-top:1px solid var(--line)}
+.compare-reflection .field{margin:0}
+.compare-next-actions{margin:0 0 2px}
