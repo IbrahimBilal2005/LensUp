@@ -147,40 +147,159 @@
 .camera-zoom{left:auto;right:12px;bottom:15px}
 .advice-select{margin-top:2px}
 
-/* Styles for the experiment step indicator, module summaries, and saved inspiration. */
-.practice-stages{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;margin:0 0 4px;color:#65748f;font-size:10px;font-weight:650;white-space:nowrap}
+/* Keep refresh quiet and align it to the AI suggestion label. */
+.suggestion-source-row{align-items:center;min-height:23px}
+.suggestion-source-row .icon-button{display:grid;place-items:center;width:24px;height:23px;min-height:23px;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);box-shadow:none;font-size:19px;line-height:1;filter:none}
+.suggestion-source-row .icon-button:hover{background:transparent;border:0;color:var(--blue);filter:brightness(.97);outline:none}
+.suggestion-source-row .icon-button:focus-visible{background:transparent;border:0;outline:3px solid var(--amber);outline-offset:3px}
+
+/* Apply the same compact header action treatment to both prototype top bars. */
+.app-top{gap:8px}
+.app-top>button.text-button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:6px 10px;border:1px solid #c9d6f0;border-radius:9px;background:#edf2ff;color:#244583;box-shadow:0 1px 4px #203b7b10;font-size:11px;font-weight:750;line-height:1.3;white-space:nowrap}
+.app-top>button.text-button:hover{background:#e3ebff;border-color:#9db2df}
+
+/* A bounded, phone-width advice picker styled like the app's comment cards. */
+.advice-picker{display:grid;gap:7px;min-width:0;padding:11px;border:1px solid #dce4f1;border-radius:12px;background:#f7f9fd}
+.advice-picker-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink)}
+.advice-picker-label span{font-size:10px;font-weight:500;color:var(--muted)}
+.advice-picker-menu{position:relative;min-width:0}
+.advice-picker-menu>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 12px;border:1px solid #d2dced;border-radius:9px;background:#fff;color:#304c87;font-size:12px;font-weight:650;line-height:1.45;cursor:pointer;list-style:none}
+.advice-picker-menu>summary::-webkit-details-marker{display:none}
+.advice-picker-menu>summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.advice-picker-chevron{display:block;flex:0 0 8px;width:8px;height:8px;margin:-4px 2px 0 0;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg);transition:transform .15s,margin .15s}
+.advice-picker-menu[open] .advice-picker-chevron{margin:4px 2px 0 0;transform:rotate(225deg)}
+.advice-options{display:grid;gap:6px;max-height:170px;margin-top:6px;padding:5px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #dce4f1;border-radius:10px;background:#fff;box-shadow:0 5px 14px #203b7b12;scrollbar-width:thin}
+.advice-option{display:grid;grid-template-columns:17px minmax(0,1fr);align-items:start;gap:9px;width:100%;min-height:50px;padding:9px;border:1px solid transparent;border-radius:8px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.advice-option:hover,.advice-option.selected{border-color:#d2dced;background:#f2f5fb}
+.advice-option-radio{display:grid;place-items:center;width:16px;height:16px;margin-top:2px;border:1.5px solid #bac8df;border-radius:50%;color:#fff;font-size:10px}
+.advice-option.selected .advice-option-radio{border-color:var(--blue);background:var(--blue)}
+.advice-option>span:last-child{display:grid;gap:3px;min-width:0}
+.advice-option strong{font-size:11px;line-height:1.35;color:#304c87}
+.advice-option small{font-size:10px;line-height:1.45;color:#66748c;white-space:normal}
+.advice-empty{padding:10px;font-size:11px;color:var(--muted)}
+.advice-picker+.community-advice-reference{padding:11px}
+.suggestion-source-row{margin-top:7px;margin-bottom:4px}
+.suggestion-source-row .icon-button{font-size:16px;font-weight:400}
+.advice-selected-content{display:grid;gap:5px;margin-top:2px;padding:10px 11px;border-left:2px solid var(--amber);border-radius:0 8px 8px 0;background:var(--blue-light)}
+.advice-selected-content>small{font-size:10px;line-height:1.45;color:#52617b}
+.advice-selected-content blockquote{margin:0;color:#52617b;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.app-top>.button.primary{min-height:35px;padding:6px 10px;border-radius:9px;font-size:11px;line-height:1.3}
+
+/* Camera capture fills the phone and presents guidance and controls in the preview. */
+.phone[data-screen$='/capture'] .app-top{position:absolute;top:38px;left:0;right:0;z-index:20;height:56px;margin:0;padding:0 14px;border:0;background:linear-gradient(#111d31a8,transparent)}
+.phone[data-screen$='/capture'] .app-top>button.text-button{border-color:#ffffff50;background:#17243ab8;color:#fff;box-shadow:0 2px 8px #101b2c40}
+.phone[data-screen$='/capture'] .app-top>button.text-button:hover{background:#17243aeb;border-color:#ffffff80}
+.phone[data-screen$='/capture'] .screen-content{min-height:0;padding:0;gap:0;overflow:hidden}
+.phone[data-screen$='/capture'] .screen-body{width:100%;height:100%;min-height:0;flex:1;padding:0;gap:0;overflow:hidden}
+.camera-screen{display:flex;width:100%;height:100%;min-height:0}
+.phone[data-screen$='/capture'] .capture-view{width:100%;height:100%;min-height:0;flex:1;aspect-ratio:auto;border-radius:0;background:#101b2c}
+.phone[data-screen$='/capture'] .capture-view .photo{height:100%;border-radius:0}
+.phone[data-screen$='/capture'] .capture-view .photo{background:#111923}
+.phone[data-screen$='/capture'] .capture-view .photo img{height:100%;object-fit:contain}
+.phone[data-screen$='/capture'] .camera-grid{z-index:1;background:linear-gradient(to right,transparent 33.15%,#ffffff70 33.15%,#ffffff70 calc(33.15% + 1px),transparent calc(33.15% + 1px),transparent 66.5%,#ffffff70 66.5%,#ffffff70 calc(66.5% + 1px),transparent calc(66.5% + 1px)),linear-gradient(to bottom,transparent 33.15%,#ffffff70 33.15%,#ffffff70 calc(33.15% + 1px),transparent calc(33.15% + 1px),transparent 66.5%,#ffffff70 66.5%,#ffffff70 calc(66.5% + 1px),transparent calc(66.5% + 1px))}
+.phone[data-screen$='/capture'] .live-camera{z-index:3;top:72px;left:14px;padding:7px 10px;border:1px solid #ffffff35;background:#101b2cc7;font-size:9px;letter-spacing:.35px;box-shadow:0 3px 10px #101b2c30;backdrop-filter:blur(8px)}
+.camera-context-overlay{position:absolute;top:111px;left:14px;z-index:3;max-width:calc(100% - 28px);padding:6px 9px;border:1px solid #ffffff35;border-radius:8px;background:#101b2c85;color:#fff;font-size:10px;line-height:1.35;backdrop-filter:blur(7px)}
+.camera-guidance-overlay{position:absolute;left:13px;right:72px;bottom:105px;z-index:4;display:grid;gap:4px;max-height:100px;overflow:hidden;padding:10px 12px;border:1px solid #ffffff65;border-radius:12px;background:#17243ad9;color:#fff;box-shadow:0 4px 14px #101b2c45;backdrop-filter:blur(9px)}
+.camera-guidance-overlay strong{font-size:11px;line-height:1.4;color:#fff;font-weight:750}
+.camera-guidance-overlay>span{font-size:11px;line-height:1.45;color:#f3f5fa}
+.phone[data-screen$='/capture'] .camera-zoom{left:auto;right:15px;bottom:110px;z-index:5;min-height:34px;background:#17243ad9;border-color:#ffffff80;box-shadow:0 3px 10px #101b2c45}
+.phone[data-screen$='/capture'] .camera-controls{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:15px 18px 20px;background:linear-gradient(transparent,#101b2cbd)}
+.phone[data-screen$='/capture'] .camera-control-text{min-height:42px;padding:8px 11px;border:1px solid #ffffff45;border-radius:11px;background:#17243a9c;color:#fff;font-size:11px;font-weight:650;box-shadow:none}
+.phone[data-screen$='/capture'] .camera-control-text:hover{background:#17243add}
+.phone[data-screen$='/capture'] .camera-controls .shutter{position:relative;z-index:1}
+
+/* Camera framing follows the contained photo; context sits above its guidance overlay. */
+.phone[data-screen$='/capture'] .camera-grid{inset:auto!important;right:auto!important;bottom:auto!important}
+.phone[data-screen$='/capture'] .capture-view.zoomed .camera-grid{transform:scale(1.2);transform-origin:center}
+.camera-guidance-stack{position:absolute;left:13px;right:72px;bottom:105px;z-index:4;display:grid;gap:7px}
+.camera-context-overlay{position:static;top:auto;left:auto;z-index:auto;max-width:100%;width:max-content}
+.camera-guidance-overlay{position:static;left:auto;right:auto;bottom:auto;z-index:auto}
+.phone[data-screen$='/capture'] .camera-grid{z-index:2}
+.camera-guidance-overlay{background:rgba(23,36,58,.32)!important;border-color:#ffffff38!important;box-shadow:none!important;backdrop-filter:blur(5px)}
+.camera-adjustment{position:absolute;left:16px;right:16px;bottom:157px;z-index:5;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px 12px;padding:8px 11px;border:1px solid #ffffff36;border-radius:10px;background:rgba(16,27,44,.42);color:#fff;backdrop-filter:blur(6px)}
+.camera-adjustment label{grid-column:1/-1;font-size:10px;font-weight:700;letter-spacing:.2px;color:#fff}
+.phone .camera-adjustment input[type=range]{width:100%;min-height:20px;margin:0;padding:0;border:0;background:transparent;accent-color:#fff;cursor:pointer}
+.phone .camera-adjustment input[type=range]:focus{outline:2px solid #ffffffaa;outline-offset:3px}
+/* The exposure/framing control is a camera overlay, not a card in the interface. */
+.camera-adjustment{position:absolute;z-index:5;right:auto;bottom:auto;left:0;top:0;width:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;border:0;border-radius:0;background:none;color:#fff;backdrop-filter:none;pointer-events:none}
+.camera-adjustment>span{font-size:16px;line-height:1;text-shadow:0 1px 5px #101b2c}
+.phone .camera-adjustment input[type=range]{pointer-events:auto;appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:22px;height:calc(100% - 26px);min-height:80px;margin:0;padding:0;border:0;background:transparent;accent-color:#fff;cursor:ns-resize;touch-action:none}
+.phone .camera-adjustment input[type=range]::-webkit-slider-runnable-track{width:2px;border-radius:2px;background:#ffffffb8;box-shadow:0 0 4px #101b2c80}
+.phone .camera-adjustment input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin-left:-5.5px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 1px 5px #101b2c80}
+.phone .camera-adjustment input[type=range]::-moz-range-track{width:2px;border-radius:2px;background:#ffffffb8;box-shadow:0 0 4px #101b2c80}
+.phone .camera-adjustment input[type=range]::-moz-range-thumb{width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 1px 5px #101b2c80}
+.phone.basic-camera .app-top{display:none}
+.phone.basic-camera .screen-content{padding:0;gap:0;overflow:hidden}
+.phone.basic-camera .screen-body{width:100%;height:100%;min-height:0;flex:1;padding:0;gap:0;overflow:hidden}
+.phone.basic-camera .camera-screen,.phone.basic-camera .capture-view{height:100%;min-height:0}
+.phone.basic-camera .camera-guidance-stack,.phone.basic-camera .camera-zoom{display:none}
+.phone.basic-camera .camera-preview-close{position:absolute;top:14px;right:14px;z-index:7;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#17243a9c;color:#fff;font-size:20px;line-height:1}
+.phone.basic-camera .camera-preview-close:hover{background:#17243add}
+.phone.basic-camera .camera-controls{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);align-items:center;justify-items:center}
+.phone.basic-camera .camera-controls .camera-control-text{justify-self:start}
+.phone.basic-camera .camera-control-spacer{width:100%;min-height:42px}
+.phone.basic-camera .camera-controls .shutter{grid-column:2;justify-self:center}
+.phone.basic-camera .camera-preview-close{right:14px;top:14px;display:grid;place-items:center;padding:0;font-family:Arial,sans-serif;line-height:1;text-align:center}
+.capture-view .photo{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.capture-view .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.capture-view .camera-grid{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;transform-origin:center!important;pointer-events:none}
+.capture-view .camera-adjustment{left:16px!important;top:64px!important;height:calc(100% - 250px)!important;width:26px}
+.phone.basic-camera .live-camera{top:14px;left:14px;height:34px;display:flex;align-items:center}
+.phone.basic-camera .camera-preview-close{top:14px;right:14px;height:34px}
+.capture-view .camera-image-frame{position:absolute;top:50%;left:0;width:100%;aspect-ratio:3/2;max-height:calc(100% - 210px);transform:translateY(-50%);overflow:hidden;background:#111923}
+.capture-view .camera-image-frame .photo{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.capture-view .camera-image-frame .photo img{width:100%;height:100%;object-fit:cover;transform-origin:center;aspect-ratio:auto}
+.capture-view .camera-image-frame .camera-grid{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+.capture-view .camera-image-frame .camera-adjustment{left:16px!important;top:8px!important;height:calc(100% - 16px)!important;width:26px}
+.capture-view .camera-image-frame{height:auto;max-height:none;aspect-ratio:auto;overflow:visible;background:transparent}
+.capture-view .camera-image-frame .photo{position:relative;inset:auto;width:100%;height:auto;overflow:hidden}
+.capture-view .camera-image-frame .photo img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:none}
+.capture-view .camera-image-frame .camera-grid{inset:0!important;width:100%!important;height:100%!important;overflow:hidden}
+.capture-view .camera-image-frame .camera-adjustment{left:16px!important;right:auto!important;top:8px!important;height:calc(100% - 16px)!important}
+.capture-view .camera-image-frame .camera-zoom-slider{position:absolute;z-index:5;right:16px;top:8px;height:calc(100% - 16px);width:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;background:none;border:0;padding:0;pointer-events:none}
+.camera-zoom-slider>span{font-size:16px;line-height:1;text-shadow:0 1px 5px #101b2c}
+.camera-zoom-slider input[type=range]{pointer-events:auto;appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:22px;height:calc(100% - 26px);min-height:80px;margin:0;padding:0;border:0;background:transparent;accent-color:#fff;cursor:ns-resize;touch-action:none}
+.camera-zoom-slider input[type=range]::-webkit-slider-runnable-track{width:2px;border-radius:2px;background:#ffffffb8;box-shadow:0 0 4px #101b2c80}
+.camera-zoom-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin-left:-5.5px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 1px 5px #101b2c80}
+.camera-zoom-slider input[type=range]::-moz-range-track{width:2px;border-radius:2px;background:#ffffffb8;box-shadow:0 0 4px #101b2c80}
+.camera-zoom-slider input[type=range]::-moz-range-thumb{width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 1px 5px #101b2c80}
+.capture-view .camera-image-frame .camera-adjustment,.capture-view .camera-image-frame .camera-zoom-slider{top:50%!important;height:min(210px, calc(100% - 24px))!important;transform:translateY(-50%);width:26px;justify-content:center;gap:8px}
+.capture-view .camera-image-frame .camera-adjustment{left:14px!important;right:auto!important}
+.capture-view .camera-image-frame .camera-zoom-slider{right:14px!important;left:auto!important}
+.camera-adjustment>span,.camera-zoom-slider>span{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;color:#fff;filter:drop-shadow(0 1px 3px #101b2c)}
+.capture-view .camera-image-frame .camera-adjustment input[type=range],.capture-view .camera-image-frame .camera-zoom-slider input[type=range]{height:calc(100% - 28px);min-height:0;flex:1}
+.capture-view .camera-image-frame .live-camera,.phone.basic-camera .camera-image-frame .live-camera{position:absolute;top:-44px;left:50%;height:32px;width:max-content;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+/* Use the same portrait crop for the photograph itself across practice and learning. */
+.phone .screen-body>.photo,.phone .source-preview>.photo,.phone .comparison .photo,.phone .collection .photo,.phone .annotated-photo .photo,.phone .feedback-photo-preview .photo,.phone .camera-image-frame .photo{position:relative;width:100%;height:auto;aspect-ratio:3/4;overflow:hidden}
+.phone .screen-body>.photo>img,.phone .source-preview>.photo>img,.phone .comparison .photo>img,.phone .collection .photo>img,.phone .annotated-photo .photo>img,.phone .feedback-photo-preview .photo>img,.phone .camera-image-frame .photo>img{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;scale:1.03}
+.phone .photo.thumb,.phone .photo.tiny{aspect-ratio:3/4;height:auto}
+.phone .photo.thumb>img,.phone .photo.tiny>img{object-fit:cover;scale:1.03}
+.phone .capture-view .camera-image-frame .photo{display:block;position:relative;width:100%;height:auto;aspect-ratio:3/4;overflow:hidden}
+.phone .capture-view .camera-image-frame .photo>img{position:absolute;inset:0;width:100%;height:100%!important;max-height:none;object-fit:cover!important;aspect-ratio:auto}
+
+/* Compact A3 learning-flow refinements; camera preview and portrait photo sizing stay intact. */
+.practice-stages{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 13px;padding:0;min-height:26px;color:var(--muted);font-size:10px;white-space:nowrap}
 .practice-stages .practice-stage{display:flex;align-items:center;gap:5px;min-width:0}
-.practice-stage i{display:grid;place-items:center;width:18px;height:18px;border:1px solid #cbd7e9;border-radius:50%;font-style:normal;font-size:9px;background:#fff;color:#65748f}
-.practice-stage.active{color:var(--blue);font-weight:750}
-.practice-stage.active i,.practice-stage.complete i{background:var(--blue);border-color:var(--blue);color:#fff}
-.practice-stages>b{color:#a8b5ca;font-weight:500}
-.compare-next-actions{display:grid;gap:8px;margin:14px 0 2px}
-.compare-next-actions .button.primary{background:var(--blue);color:#fff}
-.module-description{margin:5px 0 0 42px;color:var(--muted);font-size:12px;line-height:1.45}
-.module-reason{margin:5px 0 0 42px;color:var(--blue);font-size:11px;line-height:1.4}
-.module-completion-detail{display:grid;gap:12px}
-.completion-summary{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}
-.completion-summary>span{color:var(--blue);font-size:19px}
-.completion-summary h2{margin:5px 0;font-size:18px}
-.completion-summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.module-result-comparison{display:grid;gap:8px}
-.module-result-comparison>.comparison{gap:10px}
-.module-result-comparison .comparison>div{min-width:0}
-.module-result-comparison .comparison .photo{margin:0}
-.module-result-comparison small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
-.practice-plan-card{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}
-.practice-hint{display:flex;align-items:flex-start;gap:8px;color:var(--ink)}
-.practice-hint>span{color:var(--blue)}
-.practice-hint p{margin:0;font-size:13px;line-height:1.5}
-.practice-target-entry{display:grid;gap:9px}
-.inspiration-card{padding:14px}
-.inspiration-card h3{margin:0}
-.inspiration-list{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
-.inspiration-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.inspiration-list li>div{display:grid;gap:3px;min-width:0}
-.inspiration-list li small{color:var(--muted);font-size:10px}
-.inspiration-list li span{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-.inspiration-remove{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:#eef2f9;color:var(--blue);font-size:19px;line-height:1;cursor:pointer}
-.suggestion-source-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.suggestion-source-row .icon-button{width:28px;height:28px;min-height:28px;padding:0;border:0;background:transparent;color:var(--blue);box-shadow:none;font-size:19px}
-.suggestion-source-row .icon-button:hover{background:transparent;box-shadow:none}
+.practice-stages .practice-stage i{display:grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border:1px solid #c9d4e8;border-radius:50%;background:#fff;color:#61718e;font-size:9px;font-style:normal}
+.practice-stages .practice-stage.active{color:var(--blue);font-weight:750}
+.practice-stages .practice-stage.active i,.practice-stages .practice-stage.complete i{border-color:var(--blue);background:var(--blue);color:#fff}
+.practice-stages>b{color:#aebbd1;font-size:15px;font-weight:400}
+.screen-heading:has(.practice-stages){gap:0}
+.screen-heading:has(.practice-stages)>h1{margin-top:0}
+.compare-next-actions{display:grid;gap:8px;margin:14px 0}
+.compare-next-actions .button{width:100%}
+.module-description{margin:8px 0 3px;color:var(--ink);font-size:12px;line-height:1.5}
+.module-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0;color:var(--muted);font-size:10px}
+.module-reason{margin:0 0 8px;color:var(--muted);font-size:11px;line-height:1.45}
+.completion-summary .module-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.completion-summary .module-photo-pair .photo{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:10px}
+.completion-summary>h3{text-align:left;margin:12px 0 4px;font-size:13px}
+.completion-summary>p:last-child{text-align:left;margin:0;color:var(--ink)}
+.practice-target-card{display:grid;gap:7px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#f7f9fd}
+.practice-target-card h3,.practice-target-card p{margin:0}
+.practice-target-card .field{margin:2px 0}
+.inspiration-list{display:grid;gap:8px;margin-top:10px}
+.inspiration-item{position:relative;display:grid;gap:4px;padding:10px 34px 10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.inspiration-item strong{font-size:12px;line-height:1.4}
+.inspiration-item small{color:var(--muted);font-size:10px}
+.inspiration-remove{position:absolute;right:7px;top:7px;width:25px;height:25px;border:0;border-radius:50%;background:#f0f3f9;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
