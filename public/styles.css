@@ -339,3 +339,17 @@
 .module-overview .module-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 8px}
 .module-overview .module-meta>span:first-child{font-size:11px}
 .module-overview .module-meta .module-reason{flex:1 1 220px;margin:0;font-size:10px;line-height:1.4;color:var(--muted)}
+
+/* A quieter timeline sits higher with a clearer pause before the heading. */
+.phone[data-screen$='/source'] .screen-content,.phone[data-screen$='/goal'] .screen-content,.phone[data-screen$='/ideas'] .screen-content,.phone[data-screen$='/compare'] .screen-content{padding-top:16px}
+.practice-stages{margin-bottom:16px}
+.practice-stages .practice-stage{color:#788397}
+.practice-stages .practice-stage.active{color:#527b60}
+.practice-stages .practice-stage.active i{border-color:rgba(83,139,98,.55);background:rgba(83,139,98,.18);color:#4d795a}
+.practice-stages .practice-stage.complete{color:#688570}
+.practice-stages .practice-stage.complete i{border-color:rgba(83,139,98,.42);background:rgba(83,139,98,.13);color:#527b60}
+.practice-stages>b{background:#d9dfe7}
+.practice-stages>b.complete{height:1px;background:rgba(83,139,98,.45)}
+.module-overview .module-meta .module-reason{color:#568365;font-weight:600}
+.module-overview .progress-track>span{background:#78a486!important}
+.module-overview .progress-track.is-complete>span{background:#648f72!important}
