@@ -322,3 +322,16 @@
 .module-overview .module-meta .tag{margin:0;padding:5px 9px;font-size:10px;white-space:nowrap}
 .module-overview .module-reason{grid-column:3;grid-row:1 / span 2;margin:0;font-size:10px;line-height:1.4}
 .module-overview>.progress-track{height:4px;margin:0}
+
+/* Remove redundant labels and keep the first Skills setup action in view. */
+.feature-card h2{margin-top:0}
+.assessment-heading{gap:8px}
+.assessment-heading h1{margin:0}
+.assessment-heading>p{margin:0;line-height:1.5}
+.phone[data-screen$='/assessment'] .screen-content{gap:16px;padding-top:19px;padding-bottom:20px}
+.phone .collection{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0}
+.phone .collection .photo:first-child,.phone .collection .photo{grid-column:auto;height:112px;aspect-ratio:auto;margin:0;border-radius:10px}
+.phone .collection .photo figcaption{padding:18px 6px 7px;font-size:9px;text-align:center}
+.phone[data-screen$='/assessment'] .push{padding-top:0;gap:9px}
+
+.screen-heading>.eyebrow:empty{display:none}
