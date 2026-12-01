@@ -373,3 +373,9 @@
 .compare-reflection{display:grid;gap:13px;padding-top:14px;border-top:1px solid var(--line)}
 .compare-reflection .field{margin:0}
 .compare-next-actions{margin:0 0 2px}
+
+/* Active timeline step stays white; completed steps use a brighter green fill. */
+.practice-stages .practice-stage.active i{border-color:#6e9e77;background:#fff;color:#4c7957}
+.practice-stages .practice-stage.complete{color:#4f805a}
+.practice-stages .practice-stage.complete i{border-color:#7fb58a;background:#8fc49a;color:#fff}
+.practice-stages>b.complete{background:#81b68b}
