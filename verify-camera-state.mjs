@@ -107,7 +107,26 @@ await Promise.resolve();
 await Promise.resolve();
 raw.action('confirm-capture');
 assert.equal(raw.state.source, photo);
+assert.equal(raw.state.sourceVariant, 'original camera-tune-0-0');
 assert.equal(raw.saved().source, photo);
+
+// Starting-photo lighting and crop survive confirmation, attempts, and leaving for My Experiments.
+const adjustedStart = app({ route: 'source', source: null, activePracticeId: 'practice-1', practiceCounter: 1, practiceSessions: [{ id: 'practice-1', number: 1, status: 'in-progress', resumeRoute: 'source', snapshot: { source: null, attempts: [] } }] });
+adjustedStart.action('initial-camera');
+adjustedStart.state.cameraAdjustment = 40;
+adjustedStart.state.cameraZoom = 25;
+adjustedStart.action('confirm-capture');
+assert.match(adjustedStart.state.sourceVariant, /camera-tune-0-40/);
+assert.match(adjustedStart.state.sourceVariant, /camera-zoom-25/);
+assert.equal(adjustedStart.saved().sourceVariant, adjustedStart.state.sourceVariant);
+adjustedStart.action('try');
+adjustedStart.action('confirm-capture');
+assert.match(adjustedStart.state.attempts[0].variant, /camera-tune-0-40/);
+assert.match(adjustedStart.state.attempts[0].variant, /camera-zoom-25/);
+assert.match(adjustedStart.rendered(), /filter:brightness\(1\.16\)/);
+adjustedStart.action('experiments:home');
+assert.equal(adjustedStart.saved().practiceSessions[0].snapshot.attempts[0].variant, adjustedStart.state.attempts[0].variant);
+assert.equal(adjustedStart.saved().practiceSessions[0].resumeRoute, 'compare');
 
 // Community follow ups keep their parent source, whether it is a sample or upload.
 for (const source of ['http://localhost:3181/assets/lake-base.jpg', photo]) {
