@@ -319,9 +319,6 @@
 .module-overview .module-description{margin:3px 0 0;font-size:11px;line-height:1.35;color:var(--muted)}
 .module-overview .chevron{align-self:flex-start;margin-top:1px}
 .module-overview .module-meta{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);align-items:center;gap:4px 8px;margin:0;color:var(--muted);font-size:10px;line-height:1.35}
-.module-overview .module-meta .tag{margin:0;padding:5px 9px;font-size:10px;white-space:nowrap}
-.module-overview .module-reason{grid-column:3;grid-row:1 / span 2;margin:0;font-size:10px;line-height:1.4}
-.module-overview>.progress-track{height:4px;margin:0}
 
 /* Remove redundant labels and keep the first Skills setup action in view. */
 .feature-card h2{margin-top:0}
@@ -339,6 +336,6 @@
 /* Keep the completed timeline link light and unobtrusive. */
 .practice-stages>b.complete{height:1px;background:#9aaccd}
 /* Give module metadata a clear reading order instead of squeezing the reason into a column. */
-.module-overview .module-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 9px}
+.module-overview .module-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 8px}
 .module-overview .module-meta>span:first-child{font-size:11px}
-.module-overview .module-meta .module-reason{flex:0 0 100%;margin:0;font-size:11px;line-height:1.4;color:var(--muted)}
+.module-overview .module-meta .module-reason{flex:1 1 220px;margin:0;font-size:10px;line-height:1.4;color:var(--muted)}
