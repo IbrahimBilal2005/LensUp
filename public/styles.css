@@ -361,3 +361,5 @@
 .phone[data-screen$='/module-detail'] .module-completion .progress-track>span{background:#78a486!important}
 .challenge-row.complete{border-color:#c5dfce;background:#f2f8f3}
 .challenge-row.complete .challenge-number{background:#d8ebdf;color:#4b805a}
+
+.phone[data-screen$='/assessment'] .push{margin-top:0}
